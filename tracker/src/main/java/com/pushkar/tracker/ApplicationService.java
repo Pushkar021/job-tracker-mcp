@@ -13,18 +13,26 @@ public class ApplicationService {
         this.repository = repository;
     }
 
-    public Application createApplication(Application application) {
-        application.setStatus(ApplicationStatus.APPLIED);
-        return repository.save(application);
-    }
+    public Application createApplication(CreateApplicationRequest request) {
+
+    Application application = new Application();
+
+    application.setCompany(request.getCompany());
+    application.setRole(request.getRole());
+    application.setStatus(ApplicationStatus.APPLIED);
+
+    return repository.save(application);
+}
 
     public List<Application> getAllApplications() {
         return repository.findAll();
     }
     public Application updateStatus(Long id, ApplicationStatus status) {
 
-    Application application = repository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Application not found"));
+  Application application = repository.findById(id)
+    .orElseThrow(() -> new ApplicationNotFoundException(
+        "Application not found"
+    ));
 
     application.setStatus(status);
 

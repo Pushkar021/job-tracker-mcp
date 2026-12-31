@@ -1,6 +1,8 @@
 package com.pushkar.tracker;
+import jakarta.validation.constraints.NotNull;
 
 public class UpdateStatusRequest {
+@NotNull(message = "Status is required")
 
     private ApplicationStatus status;
 
