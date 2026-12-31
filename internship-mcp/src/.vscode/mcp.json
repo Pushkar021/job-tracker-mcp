@@ -1,0 +1,10 @@
+{
+    "servers": {
+        "internship-tracker": {
+            "type": "stdio",
+            "command": "npx",
+            "args": ["tsx", "src/index.ts"],
+            "cwd": "${workspaceFolder}"
+        }
+    }
+}

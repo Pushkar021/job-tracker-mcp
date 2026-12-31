@@ -3,7 +3,7 @@ package com.pushkar.tracker;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import jakarta.validation.Valid;
-@CrossOrigin(origins="https://hoppscotch.io/")
+@CrossOrigin(origins="*")
 
 @RestController
 @RequestMapping("/applications")
